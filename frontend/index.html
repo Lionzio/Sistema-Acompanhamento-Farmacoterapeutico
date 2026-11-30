@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>AcompanhaFarma • Grupo 3</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="identity"><div class="logo">AF</div><div><strong>AcompanhaFarma</strong><span>Gestão farmacoterapêutica</span></div></div>
+      <div class="side-caption">NAVEGAÇÃO</div>
+      <nav id="navigation" aria-label="Módulos do sistema"></nav>
+      <div class="side-footer"><div class="status-dot" id="healthDot" aria-hidden="true"></div><div><span id="apiStatus" role="status" aria-live="polite">Verificando API…</span><a href="/health" id="healthLink" target="_blank" rel="noopener noreferrer">Verificar API (/health)</a><span>Grupo 3 · Projeto acadêmico</span></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button id="menuToggle" class="mobile-toggle" aria-label="Abrir menu">☰</button><div class="crumb">Laboratório de Banco de Dados <span> / </span> <b id="breadcrumb">Visão geral</b></div><span class="demo-label">AMBIENTE DE DEMONSTRAÇÃO</span></header>
+      <section class="content">
+        <div class="heading"><div><div class="eyebrow">ACOMPANHAMENTO FARMACOTERAPÊUTICO</div><h1 id="pageTitle">Visão geral</h1><p id="pageDescription">Panorama dos dados e registros do acompanhamento.</p></div><button id="primaryAction" class="primary hidden">+ Novo registro</button></div>
+        <div id="message" role="status" aria-live="polite"></div>
+        <section id="overview" class="overview">
+          <div id="statCards" class="stats"></div>
+          <div class="two-col"><div class="panel"><div class="panel-h"><h2>Explorar módulos</h2><p>Cadastros e histórico clínico</p></div><div id="quickModules" class="quick-modules"></div></div><div class="panel"><div class="panel-h"><h2>Prontuário do paciente</h2><p>Consulte os registros relacionados em uma única visualização.</p></div><label for="patientSelect">Paciente</label><div class="inline-group"><select id="patientSelect"><option value="">Selecione um paciente</option></select><button id="loadRecord" class="secondary">Consultar</button></div><div id="patientSummary" class="patient-summary muted">Selecione um paciente para visualizar seu histórico.</div></div></div>
+          <div class="panel" style="margin-top:22px"><div class="panel-h"><h2>Consultas SQL aplicadas</h2><p>Resultados obtidos por JOIN, filtros, comparação com referências e agregação.</p></div><div class="report-grid"><div><h3>Agendamentos pendentes</h3><div id="reportAppointments" class="report-content muted">Carregando…</div></div><div><h3>Tratamentos ativos</h3><div id="reportTreatments" class="report-content muted">Carregando…</div></div><div><h3>Medições fora da faixa cadastrada</h3><div id="reportMeasurements" class="report-content muted">Carregando…</div></div></div><p class="fineprint">Faixas de referência são configuráveis e têm função demonstrativa. Não representam diagnóstico médico.</p></div>
+        </section>
+        <section id="listing" class="hidden"><div class="panel"><div class="toolbar"><label class="search-box"><span>⌕</span><input id="search" placeholder="Pesquisar na tabela carregada" aria-label="Pesquisar registros" /></label><div class="pager"><span id="listCount"></span><button id="prevPage" class="small secondary">Anterior</button><button id="nextPage" class="small secondary">Próxima</button></div></div><div class="table-wrap"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div><div id="empty" class="empty hidden">Ainda não há registros aqui. Use “Novo registro” para começar.</div></div><p class="fineprint">Todos os registros são persistidos no banco de dados. As exclusões podem ser bloqueadas para preservar vínculos clínicos.</p></section>
+      </section>
+    </main>
+  </div>
+  <dialog id="editor"><form id="editorForm"><div class="dialog-header"><div><div class="eyebrow">CADASTRO</div><h2 id="editorTitle">Novo registro</h2></div><button type="button" id="closeDialog" class="icon-btn" aria-label="Fechar">×</button></div><div id="formFields" class="form-grid"></div><p id="formError" class="form-error" role="alert" aria-live="assertive"></p><div class="dialog-footer"><button type="button" id="cancelDialog" class="secondary">Cancelar</button><button type="submit" class="primary">Salvar alterações</button></div></form></dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>

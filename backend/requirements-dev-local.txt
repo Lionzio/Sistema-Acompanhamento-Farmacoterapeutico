@@ -1,0 +1,5 @@
+# Testes SQLite locais sem driver PostgreSQL do host (o Compose usa requirements.txt).
+fastapi>=0.115.12,<1
+SQLAlchemy>=2.0.40,<2.1
+pytest>=8,<10
+httpx>=0.27,<1
